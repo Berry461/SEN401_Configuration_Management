@@ -10,6 +10,10 @@ def main():
 
     print("Student Score Report")
     print("--------------------")
+    if not students:
+        print("No students found.")
+        return
+
     for s in students:
         print(s["name"], "-", s["score"])
 

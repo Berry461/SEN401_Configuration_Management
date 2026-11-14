@@ -15,6 +15,9 @@ def get_students():
 
 
 def average_score(student_list):
+    # FIX (corrective): an empty list used to raise ZeroDivisionError.
+    if not student_list:
+        return 0.0
     total = 0
     for s in student_list:
         total = total + s["score"]
