@@ -18,7 +18,8 @@ SEN401_Configuration_Management/
 
 ## Requirements
 
-- Python 3.10 or later
+- Python 3.12 or later
+- Install dependencies: `pip install -r requirements.txt`
 
 ## How to run
 
