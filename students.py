@@ -2,6 +2,9 @@
 # Data module: holds the list of students and their scores.
 # Adaptive maintenance: updated for Python 3.12 (built-in generic types,
 # "X | None" unions) and added Pydantic data validation.
+# Perfective maintenance: added median score and pass-rate statistics.
+
+import statistics
 
 from pydantic import BaseModel, Field
 
@@ -31,3 +34,16 @@ def average_score(student_list: list[Student]) -> float:
     for s in student_list:
         total = total + s.score
     return total / len(student_list)
+
+
+def median_score(student_list: list[Student]) -> float:
+    if not student_list:
+        return 0.0
+    return statistics.median(s.score for s in student_list)
+
+
+def pass_rate(student_list: list[Student], pass_mark: float = 60) -> float:
+    if not student_list:
+        return 0.0
+    passed = [s for s in student_list if s.score >= pass_mark]
+    return len(passed) / len(student_list) * 100
