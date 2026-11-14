@@ -1,0 +1,51 @@
+# docker-compose.yml - SEN 401 Lab 4
+#
+# Three services share one named volume (db-data) holding students.db:
+#   migrate    one-off job: JSON -> SQLite migration, then exits
+#   api        FastAPI REST service          -> http://localhost:8000/docs
+#   db-viewer  sqlite-web database browser   -> http://localhost:8080
+
+services:
+  migrate:
+    build: .
+    command: ["python", "migrate.py"]
+    environment:
+      DB_PATH: /data/students.db
+    volumes:
+      - db-data:/data
+
+  api:
+    build: .
+    container_name: student-api
+    environment:
+      DB_PATH: /data/students.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - db-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  db-viewer:
+    build:
+      context: .
+      dockerfile: docker/viewer.Dockerfile
+    container_name: student-db-viewer
+    ports:
+      - "8080:8080"
+    volumes:
+      - db-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  db-data:
