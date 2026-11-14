@@ -32,3 +32,4 @@ python app.py
 | Version | Description |
 |---------|-------------|
 | v1.0    | Baseline release: student list, average, highest and lowest score |
+| v1.1    | Maintenance release: empty-list fix, Pydantic validation, median and pass rate, refactor |
